@@ -471,7 +471,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "rate(llamacpp:prompt_tokens_cached_total{instance=~\"$instance\"}[$__rate_interval]) / (rate(llamacpp:prompt_tokens_cached_total{instance=~\"$instance\"}[$__rate_interval]) + rate(llamacpp:prompt_tokens_total{instance=~\"$instance\"}[$__rate_interval]))",
+          "expr": "rate(llamacpp:prompt_tokens_cached_total{instance=~\"$instance\"}[$__rate_interval]) / (rate(llamacpp:prompt_tokens_cached_total{instance=~\"$instance\"}[$__rate_interval]) + rate(llamacpp:prompt_tokens_total{instance=~\"$instance\"}[$__rate_interval])) * 100",
           "legendFormat": "Cache hit rate",
           "range": true,
           "refId": "A"
