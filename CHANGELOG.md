@@ -28,6 +28,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 * doc: llamacpp: document qwen4-35b-a3b model
 * doc: kiwix: add commented-out MDN web docs ZIM download
 * llamacpp: support per-model context size (`ctx-size` in a model's presets overrides `llamacpp_context_size`)
+* tools: add updatecli configuration for automated dependency updates
 
 **Changed:**
 * **BREAKING** llamacpp: use - as preset separator (e.g. `qwen3.6:35b-a3b-coding` instead of `qwen3.6-35b-a3b:coding`)

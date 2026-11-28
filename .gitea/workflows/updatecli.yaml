@@ -1,0 +1,32 @@
+# Requires Gitea secrets:
+# - UPDATECLI_GITEA_TOKEN: Gitea PAT with 'repo' scope (for creating PRs on Gitea)
+# - UPDATECLI_GITHUB_TOKEN: GitHub PAT with 'public_repo' scope (for reading GitHub releases)
+name: Update dependencies
+on:
+  schedule:
+    - cron: '7 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  updatecli:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure git identity
+        run: |
+          git config user.name "updatecli-action"
+          git config user.email "updatecli-action@users.noreply.github.com"
+
+      - name: Run updatecli
+        run: make test_updatecli
+        env:
+          UPDATECLI_GITEA_TOKEN: ${{ secrets.UPDATECLI_GITEA_TOKEN }}
+          UPDATECLI_GITHUB_TOKEN: ${{ secrets.UPDATECLI_GITHUB_TOKEN }}

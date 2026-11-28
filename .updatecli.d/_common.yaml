@@ -1,0 +1,13 @@
+scms:
+  updatecli:
+    kind: gitea
+    spec:
+      url: {{ requiredEnv "GITHUB_SERVER_URL" }}
+      owner: {{ requiredEnv "GITHUB_REPOSITORY" | splitList "/" | first }}
+      repository: {{ requiredEnv "GITHUB_REPOSITORY" | splitList "/" | last }}
+      branch: master
+      token: {{ requiredEnv "UPDATECLI_GITEA_TOKEN" }}
+      commitmessage:
+        type: deps
+        hidecredit: true
+        squash: true

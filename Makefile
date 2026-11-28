@@ -218,3 +218,17 @@ clean:
 .PHONY: help # generate list of targets with descriptions
 help:
 	@grep '^.PHONY: .* #' Makefile | sed 's/\.PHONY: \(.*\) # \(.*\)/\1	\2/' | expand -t20
+
+##### UPDATECLI #####
+
+UPDATECLI_VERSION = 0.125.0
+
+.PHONY: install_updatecli # download updatecli binary
+install_updatecli:
+	wget -q --continue https://github.com/updatecli/updatecli/releases/download/v$(UPDATECLI_VERSION)/updatecli_Linux_x86_64.tar.gz
+	tar -xzf updatecli_Linux_x86_64.tar.gz updatecli
+	rm updatecli_Linux_x86_64.tar.gz
+
+.PHONY: test_updatecli # run updatecli (apply changes, create PRs)
+test_updatecli: install_updatecli
+	./updatecli pipeline apply --config .updatecli.d/ --clean-git-branches=true
