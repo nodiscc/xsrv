@@ -1,0 +1,33 @@
+name: "Update nextcloud"
+pipelineid: xsrv_nextcloud_version
+
+sources:
+  nextcloud:
+    name: Get latest nextcloud version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: nextcloud
+      repository: server
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  nextcloud_version:
+    name: 'update nextcloud to {{ source "nextcloud" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: nextcloud
+    disableconditions: true
+    spec:
+      file: roles/nextcloud/defaults/main.yml
+      matchpattern: '(nextcloud_version: ")[\d.]+"'
+      replacepattern: '${1}{{ source "nextcloud" }}"'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update nextcloud to {{ source "nextcloud" }}'
+    reviewers:
+      - nodiscc

@@ -1,0 +1,33 @@
+name: "Update ldap-account-manager"
+pipelineid: xsrv_ldap_account_manager_version
+
+sources:
+  ldap_account_manager:
+    name: Get latest ldap-account-manager version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: LDAPAccountManager
+      repository: lam
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  ldap_account_manager_version:
+    name: 'update ldap-account-manager to {{ source "ldap_account_manager" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: ldap_account_manager
+    disableconditions: true
+    spec:
+      file: roles/openldap/defaults/main.yml
+      matchpattern: '(ldap_account_manager_version: ")[\d.]+"'
+      replacepattern: '${1}{{ source "ldap_account_manager" }}"'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update ldap-account-manager to {{ source "ldap_account_manager" }}'
+    reviewers:
+      - nodiscc

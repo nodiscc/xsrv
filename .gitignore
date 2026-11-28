@@ -7,3 +7,4 @@ docs/html/
 /tests/playbooks/xsrv-init-playbook/
 /my.example.test.xml
 .ansible/
+/updatecli

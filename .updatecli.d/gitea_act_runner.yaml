@@ -1,0 +1,33 @@
+name: "Update gitea-act-runner"
+pipelineid: xsrv_gitea_act_runner_version
+
+sources:
+  gitea_act_runner:
+    name: Get latest gitea-act-runner version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: go-gitea
+      repository: act_runner
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  gitea_act_runner_version:
+    name: 'update gitea-act-runner to {{ source "gitea_act_runner" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: gitea_act_runner
+    disableconditions: true
+    spec:
+      file: roles/gitea_act_runner/defaults/main.yml
+      matchpattern: '(gitea_act_runner_version: ")[\d.]+"'
+      replacepattern: '${1}{{ source "gitea_act_runner" }}"'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update gitea-act-runner to {{ source "gitea_act_runner" }}'
+    reviewers:
+      - nodiscc

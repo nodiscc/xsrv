@@ -218,3 +218,13 @@ clean:
 .PHONY: help # generate list of targets with descriptions
 help:
 	@grep '^.PHONY: .* #' Makefile | sed 's/\.PHONY: \(.*\) # \(.*\)/\1	\2/' | expand -t20
+
+##### UPDATECLI #####
+
+.PHONY: install_updatecli # download updatecli binary
+install_updatecli:
+	wget -qO- https://github.com/updatecli/updatecli/releases/download/v0.125.0/updatecli_0.125.0_linux_amd64.tar.gz | tar -xz
+
+.PHONY: updatecli # run updatecli dry-run
+updatecli: install_updatecli
+	./updatecli pipeline diff --clean-git-branches=true

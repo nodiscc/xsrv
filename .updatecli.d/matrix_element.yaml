@@ -1,0 +1,33 @@
+name: "Update element-web"
+pipelineid: xsrv_matrix_element_version
+
+sources:
+  matrix_element:
+    name: Get latest element-web version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: vector-im
+      repository: element-web
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  matrix_element_version:
+    name: 'update element-web to {{ source "matrix_element" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: matrix_element
+    disableconditions: true
+    spec:
+      file: roles/matrix/defaults/main.yml
+      matchpattern: '(matrix_element_version: ")[\d.]+"'
+      replacepattern: '${1}{{ source "matrix_element" }}"'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update element-web to {{ source "matrix_element" }}'
+    reviewers:
+      - nodiscc

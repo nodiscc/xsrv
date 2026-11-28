@@ -1,0 +1,33 @@
+name: "Update pgmetrics"
+pipelineid: xsrv_postgresql_pgmetrics_version
+
+sources:
+  postgresql_pgmetrics:
+    name: Get latest pgmetrics version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: pgmetrics
+      repository: pgmetrics
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  postgresql_pgmetrics_version:
+    name: 'update pgmetrics to {{ source "postgresql_pgmetrics" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: postgresql_pgmetrics
+    disableconditions: true
+    spec:
+      file: roles/postgresql/defaults/main.yml
+      matchpattern: '(postgresql_pgmetrics_version: ")[\d.]+"'
+      replacepattern: '${1}{{ source "postgresql_pgmetrics" }}"'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update pgmetrics to {{ source "postgresql_pgmetrics" }}'
+    reviewers:
+      - nodiscc

@@ -1,0 +1,33 @@
+name: "Update llama.cpp"
+pipelineid: xsrv_llamacpp_version
+
+sources:
+  llamacpp:
+    name: Get latest llama.cpp version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: ggml-org
+      repository: llama.cpp
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  llamacpp_version:
+    name: 'update llama.cpp to {{ source "llamacpp" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: llamacpp
+    disableconditions: true
+    spec:
+      file: roles/llamacpp/defaults/main.yml
+      matchpattern: '(llamacpp_version: )[a-zA-Z0-9]+'
+      replacepattern: '${1}{{ source "llamacpp" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update llama.cpp to {{ source "llamacpp" }}'
+    reviewers:
+      - nodiscc

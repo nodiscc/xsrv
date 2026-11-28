@@ -1,0 +1,33 @@
+name: "Update matrix-synapse-admin"
+pipelineid: xsrv_matrix_synapse_admin_version
+
+sources:
+  matrix_synapse_admin:
+    name: Get latest matrix-synapse-admin version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: Awesome-Technologies
+      repository: synapse-admin
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  matrix_synapse_admin_version:
+    name: 'update matrix-synapse-admin to {{ source "matrix_synapse_admin" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: matrix_synapse_admin
+    disableconditions: true
+    spec:
+      file: roles/matrix/defaults/main.yml
+      matchpattern: '(matrix_synapse_admin_version: ")[\d.]+"'
+      replacepattern: '${1}{{ source "matrix_synapse_admin" }}"'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update matrix-synapse-admin to {{ source "matrix_synapse_admin" }}'
+    reviewers:
+      - nodiscc

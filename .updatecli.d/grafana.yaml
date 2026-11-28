@@ -1,0 +1,33 @@
+name: "Update grafana"
+pipelineid: xsrv_grafana_version
+
+sources:
+  grafana:
+    name: Get latest grafana version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: grafana
+      repository: grafana
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  grafana_version:
+    name: 'update grafana to {{ source "grafana" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: grafana
+    disableconditions: true
+    spec:
+      file: roles/monitoring/grafana/defaults/main.yml
+      matchpattern: '(grafana_version: ")[\d.]+"'
+      replacepattern: '${1}{{ source "grafana" }}"'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update grafana to {{ source "grafana" }}'
+    reviewers:
+      - nodiscc

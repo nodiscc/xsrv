@@ -1,0 +1,33 @@
+name: "Update shaarli-stack"
+pipelineid: xsrv_shaarli_stack_version
+
+sources:
+  shaarli_stack:
+    name: Get latest shaarli-stack version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: RolandTi
+      repository: shaarli-stack
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  shaarli_stack_version:
+    name: 'update shaarli-stack to {{ source "shaarli_stack" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: shaarli_stack
+    disableconditions: true
+    spec:
+      file: roles/shaarli/defaults/main.yml
+      matchpattern: '(shaarli_stack_version: ")[\d.]+"'
+      replacepattern: '${1}{{ source "shaarli_stack" }}"'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update shaarli-stack to {{ source "shaarli_stack" }}'
+    reviewers:
+      - nodiscc

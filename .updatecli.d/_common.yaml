@@ -1,0 +1,12 @@
+scms:
+  updatecli:
+    kind: gitea
+    spec:
+      url: https://git.lambdacore.network
+      owner: xsrv
+      repository: xsrv
+      branch: master
+      token: {{ requiredEnv "UPDATECLI_GITEA_TOKEN" }}
+      commitmessage:
+        type: deps
+        hidecredit: true

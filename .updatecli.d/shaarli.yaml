@@ -1,0 +1,33 @@
+name: "Update shaarli"
+pipelineid: xsrv_shaarli_version
+
+sources:
+  shaarli:
+    name: Get latest shaarli version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: shaarli
+      repository: Shaarli
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  shaarli_version:
+    name: 'update shaarli to {{ source "shaarli" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: shaarli
+    disableconditions: true
+    spec:
+      file: roles/shaarli/defaults/main.yml
+      matchpattern: "(shaarli_version: ')[v\d.]+'"
+      replacepattern: '${1}{{ source "shaarli" }}'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update shaarli to {{ source "shaarli" }}'
+    reviewers:
+      - nodiscc

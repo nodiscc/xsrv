@@ -1,0 +1,33 @@
+name: "Update gitea"
+pipelineid: xsrv_gitea_version
+
+sources:
+  gitea:
+    name: Get latest gitea version from GitHub releases
+    kind: githubrelease
+    spec:
+      owner: go-gitea
+      repository: gitea
+      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      versionfilter:
+        kind: latest
+
+targets:
+  gitea_version:
+    name: 'update gitea to {{ source "gitea" }}'
+    kind: file
+    scmid: updatecli
+    sourceid: gitea
+    disableconditions: true
+    spec:
+      file: roles/gitea/defaults/main.yml
+      matchpattern: '(gitea_version: ")[\d.]+"'
+      replacepattern: '${1}{{ source "gitea" }}"'
+
+actions:
+  pr:
+    scmid: updatecli
+    kind: gitea/pullrequest
+    title: 'deps: update gitea to {{ source "gitea" }}'
+    reviewers:
+      - nodiscc
