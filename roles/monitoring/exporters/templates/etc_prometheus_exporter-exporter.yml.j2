@@ -1,4 +1,9 @@
 modules:
+  # dummy module, required by exporter-exporter when all other modules are disabled
+  dummy:
+    method: http
+    http:
+      port: 1
   # Additional modules are loaded automatically from /etc/prometheus/exporter-exporter/*.yaml
 {% if exporters_scrape_node %}
   node:
