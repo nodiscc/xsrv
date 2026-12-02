@@ -43,7 +43,7 @@
   openssl_csr:
     path: "/etc/ssl/private/{{ item.servername }}.csr"
     privatekey_path: "/etc/ssl/private/{{ item.servername }}.key"
-    common_name: "localhost"
+    common_name: "{{ item.servername }}"
     key_usage: "digitalSignature,keyEncipherment"
     basicConstraints: "CA:TRUE"
   ignore_errors: "{{ ansible_check_mode }}"
@@ -56,6 +56,8 @@
     privatekey_path: "/etc/ssl/private/{{ item.servername }}.key"
     csr_path: "/etc/ssl/private/{{ item.servername }}.csr"
     provider: selfsigned
+    subject_alt_name:
+      - "{{ item.servername }}"
   notify: restart apache
   ignore_errors: "{{ ansible_check_mode }}"
   when: (item.https_mode is not defined) or (item.https_mode == 'selfsigned')
