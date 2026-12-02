@@ -47,7 +47,7 @@
     key_usage: "digitalSignature,keyEncipherment"
     basicConstraints: "CA:TRUE"
     subject_alt_name:
-      - "{{ item.servername }}"
+      - "DNS:{{ item.servername }}"
   ignore_errors: "{{ ansible_check_mode }}"
   when: (item.https_mode is not defined) or (item.https_mode == 'selfsigned')
   with_items: "{{ apache_reverseproxies }}"
