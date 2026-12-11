@@ -216,6 +216,15 @@
     mode: "0640"
   notify: restart prometheus-alertmanager
 
+- name: alertmanager: configure default options
+  template:
+    src: etc_default_prometheus-alertmanager.j2
+    dest: /etc/default/prometheus-alertmanager
+    owner: root
+    group: root
+    mode: "0644"
+  notify: restart prometheus-alertmanager
+
 - name: start and enable prometheus-alertmanager
   systemd:
     name: prometheus-alertmanager.service

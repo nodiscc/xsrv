@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 * apache: remove unused modules (autoindex, fcgid) and package (libapache2-mod-fcgid)
 * libvirt/vm-template: allow the host to reclaim freed qcow2 blocks when guests run fstrim
 * monitoring/victoriametrics: ensure prometheus-alertmanager is always started and enabled on boot
+* monitoring/victoriametrics: disable alertmanager gossip cluster
 * common/utils-apt-upgrade: update APT cache before performaing upgrades
 * xsrv: update trivy security scanner to [v0.76.1](https://github.com/aquasecurity/trivy/releases)
 * gitea-act-runner: update to [v6.2.0](https://gitea.com/gitea/runner/releases)
