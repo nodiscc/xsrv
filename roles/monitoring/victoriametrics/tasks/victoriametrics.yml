@@ -216,7 +216,7 @@
     mode: "0640"
   notify: restart prometheus-alertmanager
 
-- name: alertmanager: configure default options
+- name: configure alertmanager defaults
   template:
     src: etc_default_prometheus-alertmanager.j2
     dest: /etc/default/prometheus-alertmanager
