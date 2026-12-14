@@ -17,6 +17,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 * nextcloud: enable previewgenerator app
 * homepage: add Cache-Control headers for static assets (1h)
 * llamacpp: add `llamacpp_reasoning_preserve` option (auto/true/false)
+* llamacpp: add `llamacpp_offload_mmproj` variable to control mmproj GPU offloading
 * llamacpp/exporters: monitor llama.cpp metrics
 * monitoring/grafana: add llamacpp metrics dashboard
 * monitoring/exporters: add per-module scrape control variables (`exporters_scrape_node`, `exporters_scrape_process`, `exporters_scrape_blackbox`, `exporters_scrape_apache`, `exporters_scrape_phpfpm`, `exporters_scrape_postgres`)

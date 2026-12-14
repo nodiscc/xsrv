@@ -17,6 +17,9 @@ llamacpp_sleep_idle_seconds: -1
 llamacpp_parallel: 1
 # Enable vision capabilities (false/true), (increases resource usage)
 llamacpp_enable_vision: false
+# GPU offloading for multimodal projector (mmproj) (true/false)
+# Set to false to keep mmproj in system RAM and free VRAM for model layers or context
+llamacpp_offload_mmproj: true
 # Preserve reasoning trace in conversation history (auto/true/false).
 # 'auto' lets the model's GGUF template decide, 'true' forces it on,
 # 'false' forces it off (use --no-reasoning-preserve to save KV cache).
