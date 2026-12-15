@@ -12,9 +12,21 @@ WorkingDirectory=/var/lib/llamacpp/
 ExecStart=/opt/llamacpp/llama-{{ llamacpp_version }}/llama-server \
   --models-preset /var/lib/llamacpp/presets.ini \
   --sleep-idle-seconds {{ llamacpp_sleep_idle_seconds }} \
-  --jinja --ctx-size {{ llamacpp_context_size }} --cache-reuse 16384 --kv-unified --metrics --host {{ llamacpp_listen_address }} --port 8033 --parallel {{ llamacpp_parallel }}{% if llamacpp_reasoning_preserve == 'true' %} \
-  --reasoning-preserve{% endif %}{% if llamacpp_reasoning_preserve == 'false' %} \
-  --no-reasoning-preserve{% endif %}{% if llamacpp_auth_enabled %} \
+  --jinja \
+  --ctx-size {{ llamacpp_context_size }} \
+  --cache-reuse 16384 \
+  --kv-unified \
+  --metrics \
+  --host {{ llamacpp_listen_address }} \
+  --port 8033 \
+  --parallel {{ llamacpp_parallel }} \
+  {% if llamacpp_cpu_moe %}--cpu-moe \
+  --moe-cache-mib {{ llamacpp_moe_cache_mib }} \
+  {% endif %}--load-mode mmap \
+  {% if llamacpp_fit %}--fit on \
+  --fit-target 512 \
+  {% endif %}--lazy-mode auto \
+  {% if llamacpp_reasoning_preserve == 'true' %}--reasoning-preserve{% endif %}{% if llamacpp_reasoning_preserve == 'false' %}--no-reasoning-preserve{% endif %}{% if llamacpp_auth_enabled %} \
   --api-key-file /var/lib/llamacpp/api_key{% endif %}
 
 [Install]

@@ -12,6 +12,9 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
 **Added:**
 * llamacpp: add `llamacpp_parallel` variable to configure the number of inference slots (`--parallel`)
+* llamacpp: make `--fit` configurable (`lamacpp_fit: true/false`) and enable it by default
+* llamacpp: make `--cpu-moe` configurable (`llamacpp_cpu_moe: false/true`)
+* llamacpp: make `--moe-cache-mib` configurable (`llamacpp_moe_cache_mib: 2048`)
 * common: always enable periodic fstrim on all ext4 filesystems
 * monitoring/exporters: install `lm-sensors`
 * nextcloud: enable previewgenerator app
