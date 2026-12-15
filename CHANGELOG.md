@@ -20,6 +20,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 * llamacpp/exporters: monitor llama.cpp metrics
 * monitoring/grafana: add llamacpp metrics dashboard
 * monitoring/exporters: add per-module scrape control variables (`exporters_scrape_node`, `exporters_scrape_process`, `exporters_scrape_blackbox`, `exporters_scrape_apache`, `exporters_scrape_phpfpm`, `exporters_scrape_postgres`)
+* doc: llamacpp: document qwen4-35b-a3b model
 
 **Changed:**
 * **BREAKING** llamacpp: use - as preset separator (e.g. `qwen3.6:35b-a3b-coding` instead of `qwen3.6-35b-a3b:coding`)
