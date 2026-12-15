@@ -40,6 +40,7 @@ llamacpp_firewalld_zones:
 #   url: url of the model to download (GGUF format)
 #   name: the human-readable name displayed in the llama.cpp web interface and API
 #   mmproj_url: (optional) url of the multi-modal projector (mmproj) file for vision-capable models
+#   shards: (optional) list of additional GGUF shard URLs for multi-shard models (first shard = url)
 # The size of each model is (B = billion parameters) is roughly equivalent to the GB of memory required to run it
 # Fast GPU VRAM us preferred to run inference at acceptable speeds (tokens read or output per second, t/s)
 # The disk size of the downloaded model file is mentioned in comments
@@ -131,7 +132,10 @@ llamacpp_models:
   #     default: {temp: 1.0, top-p: 0.95}
   # - name: qwen4-35b-a3b # 35B/A3B, ~36GB, vision + reasoning + tools, 2026/12
   #   url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+  #   shards:
+  #     - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+  #     - https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf
   #   mmproj_url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main/mmproj-F16.gguf
   #   presets:
-  #     default: {ctx-size: 60000, batch-size: 2048, ubatch-size: 2048, temp: 1.0, top-p: 0.95, top-k: 20, min-p: 0.0, presence-penalty: 0.0, repetition-penalty: 1.0}
-  #     coding: {ctx-size: 60000, batch-size: 2048, ubatch-size: 2048, temp: 0.7, top-p: 0.80, top-k: 20, min-p: 0.0, presence-penalty: 1.5, repetition-penalty: 1.0}
+  #     default: {ctx-size: 60000, batch-size: 2048, ubatch-size: 2048, temp: 1.0, top-p: 0.95, top-k: 20, min-p: 0.0, presence-penalty: 0.0, repeat-penalty: 1.0}
+  #     coding: {ctx-size: 60000, batch-size: 2048, ubatch-size: 2048, temp: 0.7, top-p: 0.80, top-k: 20, min-p: 0.0, presence-penalty: 1.5, repeat-penalty: 1.0}

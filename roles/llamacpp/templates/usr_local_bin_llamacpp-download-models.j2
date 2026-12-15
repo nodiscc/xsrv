@@ -9,11 +9,19 @@ DOWNLOAD_LIST='{{ llamacpp_models | to_json }}'
 
 # Parse download list
 function parse_download_list() {
-    echo "$DOWNLOAD_LIST" | jq -r '.[] | 
+    echo "$DOWNLOAD_LIST" | jq -r '.[] |
         if .mmproj_url then
             "\(.url)|\(.url | split("/") | last)|\(.mmproj_url)|\(.mmproj_url | split("/") | last)"
         else
             "\(.url)|\(.url | split("/") | last)||"
+        end'
+    # Output additional shards (prefixed with SHARD: to distinguish from main models)
+    # shards[1:] skips the first shard (same as url) to avoid duplicate download
+    echo "$DOWNLOAD_LIST" | jq -r '.[] |
+        if .shards then
+            .shards[1:][] as $s | "SHARD:\($s)|\($s | split("/") | last)"
+        else
+            empty
         end'
 }
 
@@ -95,6 +103,14 @@ SUCCESS_COUNT=0
 TOTAL_COUNT=0
 
 while IFS='|' read -r url filename mmproj_url mmproj_filename; do
+    # Handle shard lines (prefixed with SHARD:)
+    if [[ "$url" == SHARD:* ]]; then
+        url="${url#SHARD:}"
+        TOTAL_COUNT=$((TOTAL_COUNT + 1))
+        echo "Downloading shard $filename from $url..."
+        download_model "$url" "$filename" "" ""
+        continue
+    fi
     TOTAL_COUNT=$((TOTAL_COUNT + 1))
     if download_model "$url" "$filename" "$mmproj_url" "$mmproj_filename"; then
         SUCCESS_COUNT=$((SUCCESS_COUNT + 1))

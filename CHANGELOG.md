@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 * llamacpp: make `--fit-target` configurable (`llamacpp_fit_target: 1024`)
 * llamacpp: make `--cpu-moe` configurable (`llamacpp_cpu_moe: false/true`)
 * llamacpp: make `--moe-cache-mib` configurable (`llamacpp_moe_cache_mib: 2048`)
+* llamacpp: add support for sharded models/GGUFs
 * common: always enable periodic fstrim on all ext4 filesystems
 * monitoring/exporters: install `lm-sensors`
 * nextcloud: enable previewgenerator app
