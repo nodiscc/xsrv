@@ -21,8 +21,10 @@ llamacpp_enable_vision: false
 # 'auto' lets the model's GGUF template decide, 'true' forces it on,
 # 'false' forces it off (use --no-reasoning-preserve to save KV cache).
 llamacpp_reasoning_preserve: auto
-# auto-fit VRAM usage (keps 512 MiB free), reduces RAM usage and increases GPU utilization
+# auto-fit VRAM usage (keeps 512 MiB free), reduces RAM usage and increases GPU utilization
 llamacpp_fit: true
+# VRAM buffer in MiB to keep free when --fit is enabled
+llamacpp_fit_target: 1024
 # keep MoE (Mixture of Experts) model weights on CPU instead of GPU, reduces swapping of experts between RAM and VRAM
 llamacpp_cpu_moe: false
 # size in MiB of the VRAM cache for MoE experts, when llamacpp_cpu_moe is true
