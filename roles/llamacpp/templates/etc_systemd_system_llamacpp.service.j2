@@ -25,7 +25,7 @@ ExecStart=/opt/llamacpp/llama-{{ llamacpp_version }}/llama-server \
   {% endif %}--load-mode mmap \
   {% if llamacpp_fit %}--fit on \
   --fit-target {{ llamacpp_fit_target }} \
-  {% endif %}--lazy-mode auto \
+  {% endif %}
   {% if llamacpp_reasoning_preserve == 'true' %}--reasoning-preserve{% endif %}{% if llamacpp_reasoning_preserve == 'false' %}--no-reasoning-preserve{% endif %}{% if llamacpp_auth_enabled %} \
   --api-key-file /var/lib/llamacpp/api_key{% endif %}
 
