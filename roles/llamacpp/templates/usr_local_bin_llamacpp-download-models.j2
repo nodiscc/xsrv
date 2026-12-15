@@ -106,9 +106,11 @@ while IFS='|' read -r url filename mmproj_url mmproj_filename; do
     # Handle shard lines (prefixed with SHARD:)
     if [[ "$url" == SHARD:* ]]; then
         url="${url#SHARD:}"
-        TOTAL_COUNT=$((TOTAL_COUNT + 1))
         echo "Downloading shard $filename from $url..."
-        download_model "$url" "$filename" "" ""
+        if ! download_model "$url" "$filename" "" ""; then
+            echo "FAILED: shard $filename"
+            exit 1
+        fi
         continue
     fi
     TOTAL_COUNT=$((TOTAL_COUNT + 1))
