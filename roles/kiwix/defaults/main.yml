@@ -14,6 +14,7 @@ kiwix_fqdn: kiwix.CHANGEME.org
 # - https://download.kiwix.org/zim/gutenberg/gutenberg_en_all_2025-11.zim # 206GB, English Project Gutenberg
 # - https://download.kiwix.org/zim/gutenberg/gutenberg_fr_all_2026-01.zim # 9.8GB, French Project Gutenberg
 # - https://download.kiwix.org/zim/maps/maps_en_france_2026-06.zim # 5.4GB, France OpenstreetMap
+# - https://download.kiwix.org/zim/zimit/developer.mozilla.org_en_all_2026-11.zim # 560MB, MDN web docs
 kiwix_zim_urls:
   - https://download.kiwix.org/zim/other/rationalwiki_en_all_maxi_2025-05.zim # 238MB
   - https://download.kiwix.org/zim/other/ekopedia_fr_all_maxi_2021-03.zim # 17MB
