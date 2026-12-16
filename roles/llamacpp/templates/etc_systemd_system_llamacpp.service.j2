@@ -12,7 +12,6 @@ ExecStart=/opt/llamacpp/llama-{{ llamacpp_version }}/llama-server \
   --models-preset /var/lib/llamacpp/presets.ini \
   --sleep-idle-seconds {{ llamacpp_sleep_idle_seconds }} \
   --jinja \
-  --ctx-size {{ llamacpp_context_size }} \
   --cache-reuse 16384 \
   --kv-unified \
   --metrics \

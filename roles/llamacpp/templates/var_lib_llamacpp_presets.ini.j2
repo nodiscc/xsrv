@@ -1,6 +1,11 @@
 version = 1
 
-{% for model in llamacpp_models %}
+{% if llamacpp_context_size | int > 0 %}
+[*]
+; default context size for models that do not define their own ctx-size
+ctx-size = {{ llamacpp_context_size }}
+
+{% endif %}{% for model in llamacpp_models %}
 {% for preset_name, preset_config in model.presets.items() %}
 {% set filename = model.url.split('/')[-1] %}
 {% set mmproj_filename = model.mmproj_url.split('/')[-1] if model.get('mmproj_url') else None %}
