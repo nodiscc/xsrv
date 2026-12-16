@@ -17,7 +17,7 @@
 - name: check if upgrade should be performed
   set_fact:
     matrix_element_action: upgrade
-  when: '(ansible_local.matrix.element.installed.version is defined) and (ansible_local.matrix.element.installed.version < matrix_element_version) and (matrix_element_dir.stat.exists)' # noqa 204
+  when: '(ansible_local.matrix.element.installed.version is defined) and (ansible_local.matrix.element.installed.version is version(matrix_element_version, "<")) and (matrix_element_dir.stat.exists)' # noqa 204
 
 - name: download element tarball
   get_url:

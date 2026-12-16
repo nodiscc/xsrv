@@ -69,6 +69,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 * nextcloud: set `opcache.interned_strings_buffer` to 16 to fix settings warning
 * wireguard: delete peer QR code files when setting a client state to absent 
 * searxng: remove search engines that are no longer available from the config file
+* fix version comparison/update detection in all roles
 
 [Full changes since v2.2.0](https://github.com/nodiscc/xsrv/compare/2.2.0...2.3.0)
 

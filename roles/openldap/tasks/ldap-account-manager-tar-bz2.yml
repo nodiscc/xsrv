@@ -25,7 +25,7 @@
     openldap_ldap_account_manager_action: upgrade
   when:
     - ansible_local.ldap_account_manager.installed.version is defined
-    - ansible_local.ldap_account_manager.installed.version < ldap_account_manager_version
+    - ansible_local.ldap_account_manager.installed.version is version(ldap_account_manager_version, '<')
     - openldap_ldap_account_manager_dir.stat.exists
 
 ##### CLEANUP #####

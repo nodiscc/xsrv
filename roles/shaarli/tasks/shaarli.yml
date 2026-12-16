@@ -48,7 +48,7 @@
     shaarli_action: upgrade
   when:
     - ansible_local.shaarli.installed.version is defined
-    - ansible_local.shaarli.installed.version < shaarli_version
+    - ansible_local.shaarli.installed.version is version(shaarli_version, '<')
     - shaarli_dir.stat.exists
 
 - name: check if no upgrade or initial installation should be performed

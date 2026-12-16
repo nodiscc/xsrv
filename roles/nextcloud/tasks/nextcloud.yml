@@ -80,7 +80,7 @@
     nextcloud_action: upgrade
   when:
     - ansible_local.nextcloud.installed.version is defined
-    - ansible_local.nextcloud.installed.version < nextcloud_version
+    - ansible_local.nextcloud.installed.version is version(nextcloud_version, '<')
     - nextcloud_dir.stat.exists
 
 # - debug:
