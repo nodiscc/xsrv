@@ -88,12 +88,24 @@ scrape_configs:
       credentials: '{{ monitoring_exporters_auth_password }}'
     scrape_interval: {{ exporters_scrape_interval }}s
     scrape_timeout: 5s
-    static_configs:
-      - targets: ['localhost:9999']
     metrics_path: /proxy
     params:
       module:
         - llamacpp
+      autoload:
+        - "false"
+    static_configs:
+{% for model in llamacpp_models | default([]) %}
+{% for preset_name in model.presets %}
+{% set preset_key = model.name if preset_name == 'default' else model.name ~ '-' ~ preset_name %}
+      - targets: ['localhost:9999']
+        labels:
+          model: {{ preset_key }}
+{% endfor %}
+{% endfor %}
+    relabel_configs:
+      - source_labels: [model]
+        target_label: __param_model
 {% endif %}
 {% if exporters_scrape_blackbox and exporters_blackbox_http_checks | length > 0 %}
   - job_name: blackbox

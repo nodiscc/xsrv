@@ -137,7 +137,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:requests_processing{instance=~\"$instance\"}",
+          "expr": "llamacpp:requests_processing{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "Active requests",
           "range": true,
           "refId": "A"
@@ -208,7 +208,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:requests_deferred{instance=~\"$instance\"}",
+          "expr": "llamacpp:requests_deferred{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "Deferred requests",
           "range": true,
           "refId": "A"
@@ -272,7 +272,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:prompt_tokens_seconds{instance=~\"$instance\"} * on() (llamacpp:requests_processing{instance=~\"$instance\"} > bool 0)",
+          "expr": "llamacpp:prompt_tokens_seconds{instance=~\"$instance\", model=~\"$model\"} * on(instance, model) (llamacpp:requests_processing{instance=~\"$instance\", model=~\"$model\"} > bool 0)",
           "legendFormat": "Prompt throughput",
           "range": true,
           "refId": "A"
@@ -336,7 +336,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:predicted_tokens_seconds{instance=~\"$instance\"} * on() (llamacpp:requests_processing{instance=~\"$instance\"} > bool 0)",
+          "expr": "llamacpp:predicted_tokens_seconds{instance=~\"$instance\", model=~\"$model\"} * on(instance, model) (llamacpp:requests_processing{instance=~\"$instance\", model=~\"$model\"} > bool 0)",
           "legendFormat": "Generation throughput",
           "range": true,
           "refId": "A"
@@ -399,7 +399,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:n_busy_slots_per_decode{instance=~\"$instance\"} * on() (llamacpp:requests_processing{instance=~\"$instance\"} > bool 0)",
+          "expr": "llamacpp:n_busy_slots_per_decode{instance=~\"$instance\", model=~\"$model\"} * on(instance, model) (llamacpp:requests_processing{instance=~\"$instance\", model=~\"$model\"} > bool 0)",
           "legendFormat": "Busy slots",
           "range": true,
           "refId": "A"
@@ -456,7 +456,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "rate(llamacpp:prompt_tokens_cached_total{instance=~\"$instance\"}[$__rate_interval]) / (rate(llamacpp:prompt_tokens_cached_total{instance=~\"$instance\"}[$__rate_interval]) + rate(llamacpp:prompt_tokens_total{instance=~\"$instance\"}[$__rate_interval])) * 100",
+          "expr": "rate(llamacpp:prompt_tokens_cached_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval]) / (rate(llamacpp:prompt_tokens_cached_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval]) + rate(llamacpp:prompt_tokens_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval])) * 100",
           "legendFormat": "Cache hit rate",
           "range": true,
           "refId": "A"
@@ -569,7 +569,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:prompt_tokens_seconds{instance=~\"$instance\"}",
+          "expr": "llamacpp:prompt_tokens_seconds{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "Prompt",
           "range": true,
           "refId": "A"
@@ -669,7 +669,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:predicted_tokens_seconds{instance=~\"$instance\"}",
+          "expr": "llamacpp:predicted_tokens_seconds{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "Generation",
           "range": true,
           "refId": "B"
@@ -769,7 +769,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "1000 * rate(llamacpp:prompt_seconds_total{instance=~\"$instance\"}[$__rate_interval]) / rate(llamacpp:prompt_tokens_total{instance=~\"$instance\"}[$__rate_interval])",
+          "expr": "1000 * rate(llamacpp:prompt_seconds_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval]) / rate(llamacpp:prompt_tokens_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval])",
           "legendFormat": "Prompt",
           "range": true,
           "refId": "A"
@@ -780,7 +780,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "1000 * rate(llamacpp:tokens_predicted_seconds_total{instance=~\"$instance\"}[$__rate_interval]) / rate(llamacpp:tokens_predicted_total{instance=~\"$instance\"}[$__rate_interval])",
+          "expr": "1000 * rate(llamacpp:tokens_predicted_seconds_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval]) / rate(llamacpp:tokens_predicted_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval])",
           "legendFormat": "Generation",
           "range": true,
           "refId": "B"
@@ -892,7 +892,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:requests_processing{instance=~\"$instance\"}",
+          "expr": "llamacpp:requests_processing{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "Requests processing",
           "range": true,
           "refId": "A"
@@ -999,7 +999,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:requests_deferred{instance=~\"$instance\"}",
+          "expr": "llamacpp:requests_deferred{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "Deferred requests",
           "range": true,
           "refId": "A"
@@ -1106,7 +1106,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:n_busy_slots_per_decode{instance=~\"$instance\"}",
+          "expr": "llamacpp:n_busy_slots_per_decode{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "Busy slots/decode",
           "range": true,
           "refId": "A"
@@ -1218,7 +1218,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "rate(llamacpp:tokens_predicted_total{instance=~\"$instance\"}[$__rate_interval]) / rate(llamacpp:n_decode_total{instance=~\"$instance\"}[$__rate_interval])",
+          "expr": "rate(llamacpp:tokens_predicted_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval]) / rate(llamacpp:n_decode_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval])",
           "legendFormat": "Tokens per decode",
           "range": true,
           "refId": "A"
@@ -1318,7 +1318,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "rate(llamacpp:n_decode_total{instance=~\"$instance\"}[$__rate_interval])",
+          "expr": "rate(llamacpp:n_decode_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval])",
           "legendFormat": "Decode calls",
           "range": true,
           "refId": "A"
@@ -1418,7 +1418,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "1000 * rate(llamacpp:prompt_seconds_total{instance=~\"$instance\"}[$__rate_interval]) / rate(llamacpp:prompt_tokens_total{instance=~\"$instance\"}[$__rate_interval])",
+          "expr": "1000 * rate(llamacpp:prompt_seconds_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval]) / rate(llamacpp:prompt_tokens_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval])",
           "legendFormat": "Prompt latency/token",
           "range": true,
           "refId": "A"
@@ -1518,7 +1518,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "1000 * rate(llamacpp:tokens_predicted_seconds_total{instance=~\"$instance\"}[$__rate_interval]) / rate(llamacpp:tokens_predicted_total{instance=~\"$instance\"}[$__rate_interval])",
+          "expr": "1000 * rate(llamacpp:tokens_predicted_seconds_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval]) / rate(llamacpp:tokens_predicted_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval])",
           "legendFormat": "Generation latency/token",
           "range": true,
           "refId": "A"
@@ -1631,7 +1631,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "rate(llamacpp:prompt_tokens_cached_total{instance=~\"$instance\"}[$__rate_interval])",
+          "expr": "rate(llamacpp:prompt_tokens_cached_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval])",
           "legendFormat": "Cached tokens",
           "range": true,
           "refId": "A"
@@ -1642,7 +1642,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "rate(llamacpp:prompt_tokens_total{instance=~\"$instance\"}[$__rate_interval])",
+          "expr": "rate(llamacpp:prompt_tokens_total{instance=~\"$instance\", model=~\"$model\"}[$__rate_interval])",
           "legendFormat": "Non-cached tokens",
           "range": true,
           "refId": "B"
@@ -1751,7 +1751,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:prompt_tokens_total{instance=~\"$instance\"}",
+          "expr": "llamacpp:prompt_tokens_total{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "prompt_tokens_total",
           "range": true,
           "refId": "A"
@@ -1847,7 +1847,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:tokens_predicted_total{instance=~\"$instance\"}",
+          "expr": "llamacpp:tokens_predicted_total{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "tokens_predicted_total",
           "range": true,
           "refId": "A"
@@ -1943,7 +1943,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:prompt_seconds_total{instance=~\"$instance\"}",
+          "expr": "llamacpp:prompt_seconds_total{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "prompt_seconds_total",
           "range": true,
           "refId": "A"
@@ -2039,7 +2039,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:tokens_predicted_seconds_total{instance=~\"$instance\"}",
+          "expr": "llamacpp:tokens_predicted_seconds_total{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "tokens_predicted_seconds_total",
           "range": true,
           "refId": "A"
@@ -2135,7 +2135,7 @@
             "uid": "local_prometheus_victoriametrics"
           },
           "editorMode": "code",
-          "expr": "llamacpp:n_decode_total{instance=~\"$instance\"}",
+          "expr": "llamacpp:n_decode_total{instance=~\"$instance\", model=~\"$model\"}",
           "legendFormat": "n_decode_total",
           "range": true,
           "refId": "A"
@@ -2190,6 +2190,33 @@
         "name": "instance",
         "options": [],
         "query": "label_values(llamacpp:requests_processing, instance)",
+        "refresh": 2,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "tagValuesQuery": "",
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": ["All"],
+          "value": ["$__all"]
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "local_prometheus_victoriametrics"
+        },
+        "definition": "label_values(llamacpp:requests_processing, model)",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Model",
+        "multi": true,
+        "name": "model",
+        "options": [],
+        "query": "label_values(llamacpp:requests_processing, model)",
         "refresh": 2,
         "regex": "",
         "skipUrlSync": false,
