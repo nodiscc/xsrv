@@ -229,6 +229,6 @@ install_updatecli:
 	tar -xzf updatecli_Linux_x86_64.tar.gz updatecli
 	rm updatecli_Linux_x86_64.tar.gz
 
-.PHONY: test_updatecli # run updatecli dry-run
+.PHONY: test_updatecli # run updatecli (apply changes, create PRs)
 test_updatecli: install_updatecli
-	./updatecli pipeline diff --config .updatecli.d/ --clean-git-branches=true
+	./updatecli pipeline apply --config .updatecli.d/ --clean-git-branches=true
