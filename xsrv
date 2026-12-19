@@ -616,7 +616,8 @@ init_vm_template() {
         git clone -b "$xsrv_upgrade_channel" "$xsrv_git_url" "$xsrv_clone_dir"
     fi
     echo "[xsrv] setting values in the preseed file"
-    tmp_preseed_file=$(mktemp --tmpdir preseed.XXXXX.tmp)
+    mkdir -p "$xsrv_base_dir"
+    tmp_preseed_file=$(mktemp "$xsrv_base_dir/preseed.XXXXX.tmp")
     trap 'rm -f "$tmp_preseed_file"' EXIT
     cp "$preseed_file" "$tmp_preseed_file"
     sed -i "s/%%HOSTNAME%%/${name}/g" "$tmp_preseed_file"
