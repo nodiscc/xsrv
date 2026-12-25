@@ -23,6 +23,7 @@
       - item.upstream is string
       - (item.https_mode is not defined) or (item.https_mode in ['selfsigned', 'letsencrypt'])
       - (item.redirect_https is not defined) or (item.redirect_https == item.redirect_https | bool)
+      - (item.websocket is not defined) or (item.websocket == item.websocket | bool)
       - (item.extra_directives is not defined) or (item.extra_directives | type_debug == "list")
   loop: "{{ apache_reverseproxies }}"
   tags: apache-reverseproxy

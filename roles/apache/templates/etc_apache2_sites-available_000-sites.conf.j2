@@ -58,7 +58,7 @@ MDRequireHttps permanent
   SSLProxyCheckPeerName off
   ProxyPreserveHost On
   ProxyRequests off
-  ProxyPass / {{ item.upstream }}/
+  ProxyPass / {{ item.upstream }}/{% if item.websocket is defined and item.websocket %} upgrade=websocket{% endif %}
   ProxyPassReverse / {{ item.upstream }}/
 {% if item.extra_directives is defined %}
 {% for directive in item.extra_directives %}

@@ -17,6 +17,7 @@ apache_letsencrypt_enable_hsts: no
 #     upstream: "https://localhost:3545" # (required) the server to proxy requests to
 #     https_mode: selfsigned # (optional, selfsigned/letsencrypt, default selfsigned) mode for the auto-generated SSL certificate
 #     redirect_https: yes # (optional, yes/no, default yes) redirect HTTP requests to HTTPS
+#     websocket: yes # (optional, yes/no, default no) enable websocket passthrough (adds 'upgrade=websocket' to ProxyPass)
 #     extra_directives: # (optional) list of additional config directives https://httpd.apache.org/docs/current/mod/directives.html
 #       - "SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1" # allow less-secure TLS1.2 for legacy clients
 #   - servername: site2.example.org
