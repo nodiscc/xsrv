@@ -11,6 +11,10 @@ sources:
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
       versionfilter:
         kind: latest
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
 
 targets:
   grafana_version:

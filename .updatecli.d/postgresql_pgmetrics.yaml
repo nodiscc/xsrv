@@ -6,11 +6,15 @@ sources:
     name: Get latest pgmetrics version from GitHub releases
     kind: githubrelease
     spec:
-      owner: pgmetrics
+      owner: rapidloop
       repository: pgmetrics
       token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
       versionfilter:
         kind: latest
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
 
 targets:
   postgresql_pgmetrics_version:
