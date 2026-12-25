@@ -49,7 +49,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/).
 * nextcloud: upgrade to [v33.0.11](https://nextcloud.com/changelog/)
 * jellyfin: update opensubtitles plugin to [v25](https://github.com/jellyfin/jellyfin-plugin-opensubtitles/releases)
 * owncast: update to [v0.3.0](https://github.com/owncast/owncast/releases)
-* shaarli: update to [v0.16.11](https://github.com/shaarli/Shaarli/releases)
+* shaarli: update to [v0.17.0](https://github.com/shaarli/Shaarli/releases)
 * postgresql: update pgmetrics to v1.20.0 [[1]](https://github.com/rapidloop/pgmetrics/releases)
 * rsyslog: enable aggregation of `/var/log/apt/dpkg.log` to syslog
 * jellyfin: update opensubtitles plugin to latest version
