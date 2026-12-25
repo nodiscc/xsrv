@@ -21,8 +21,8 @@ targets:
     disableconditions: true
     spec:
       file: roles/shaarli/defaults/main.yml
-      matchpattern: '(shaarli_version: ')[v\d.]+'
-      replacepattern: '${1}{{ source "shaarli" }}'
+      matchpattern: "(shaarli_version: ')v[\\d.]+'"
+      replacepattern: '${1}{{ source "shaarli" }}'''
 
 actions:
   pr:
