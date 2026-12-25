@@ -4,14 +4,12 @@ pipelineid: xsrv_gitea_act_runner_version
 sources:
   gitea_act_runner:
     name: Get latest gitea-runner version from Gitea releases
-    kind: gitea/release
+    kind: http
     spec:
-      url: https://gitea.com
-      owner: gitea
-      repository: runner
-      versionfilter:
-        kind: latest
+      url: https://gitea.com/api/v1/repos/gitea/runner/releases/latest
     transformers:
+      - jsonmatch:
+          key: .tag_name
       - findsubmatch:
           pattern: 'v(\d+\.\d+\.\d+)'
           captureindex: 1
