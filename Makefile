@@ -221,7 +221,7 @@ help:
 
 ##### UPDATECLI #####
 
-UPDATECLI_VERSION = 0.125.0
+UPDATECLI_VERSION = 0.127.0
 
 .PHONY: install_updatecli # download updatecli binary
 install_updatecli:
