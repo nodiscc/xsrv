@@ -3,14 +3,18 @@ pipelineid: xsrv_gitea_act_runner_version
 
 sources:
   gitea_act_runner:
-    name: Get latest gitea-act-runner version from GitHub releases
-    kind: githubrelease
+    name: Get latest gitea-runner version from Gitea releases
+    kind: gitea/release
     spec:
-      owner: go-gitea
-      repository: act_runner
-      token: {{ requiredEnv "UPDATECLI_GITHUB_TOKEN" }}
+      url: https://gitea.com
+      owner: gitea
+      repository: runner
       versionfilter:
         kind: latest
+    transformers:
+      - findsubmatch:
+          pattern: 'v(\d+\.\d+\.\d+)'
+          captureindex: 1
 
 targets:
   gitea_act_runner_version:
